@@ -1,0 +1,11 @@
+{
+  "services": {
+    "frontend": { "root": "frontend", "framework": "vite" },
+    "backend": { "root": "backend", "runtime": "container", "entrypoint": "Dockerfile.vercel" }
+  },
+  "rewrites": [
+    { "source": "/(api|uploads|admin|Dashboard|images)/(.*)", "destination": { "service": "backend" } },
+    { "source": "/dashboard.php", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}

@@ -1,0 +1,6 @@
+FROM dunglas/frankenphp:1-php8.4-alpine
+RUN install-php-extensions pdo_mysql mysqli curl
+COPY docker/php-upload.ini /usr/local/etc/php/conf.d/php-upload.ini
+COPY src /app/public
+COPY Caddyfile /etc/caddy/Caddyfile
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
